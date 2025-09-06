@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Of DOM</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <style>
+        h1{
+            color: gold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>This is My Header No Banner</h1>
+    </header>
+    <main>
+        <section>
+            <h1>Welcome to My DOM</h1>
+            <ul>
+               <li>Shafayet</li>
+               <li>Bonobash</li>
+               <li id="band">Jalali Set</li>
+               <li class="foreign">Question Set</li>
+            </ul>
+        </section>
+        <section>
+            <h1 id="food-title">Foods I Love</h1>
+            <ul>
+                <li>Rice</li>
+                <li>Potato</li>
+                <li class="international">Dubai</li>
+                <li>Fish</li>
+                <li>Lentils</li>
+                <li class="foreign">Burger</li>
+                <li class="foreign">Pizza</li>
+                <li class="foreign">Apple</li>
+            </ul>
+        </section>
+    </main>
+    <script>
+        //console.log("Hello from JavaScript !!!");
+        //console.log("Hello bole chole gelo"); 
+       // console.log("Document Object Model");
+
+       const student = {
+        name: 'Roman',
+        id: 231,
+        study: function (subject){
+            console.log("studying subject: ", subject)
+        }
+       }
+
+       // all h1 tags
+       const allHeadings =document.getElementsByTagName("h1");
+       for( const heading of allHeadings){
+        console.log(heading.innerText);
+       }
+
+      // document.getElementsByTagName
+      const liCollection = document.getElementsByTagName ("li");
+      console.log(liCollection);
+      for(const li of liCollection){
+        console.log(li.innerText);
+
+      }
+
+      // get by id
+      const foodTitleH1 = document.getElementById("food-title");
+        console.log(foodTitleH1.innerText);
+        foodTitleH1.innerText = 'Foods I Loved to Eat';
+
+        const bandItem =document.getElementById("band");
+        bandItem.innerText = 'Jalali sleeping band.'
+
+        // get elements by class name.
+
+        const foreignElements = document.getElementsByClassName('foreign');
+        console.log(foreignElements);
+
+        for(const element of foreignElements){
+            console.log(element.innerText);
+        }
+
+        const internationalName = document.getElementsByClassName('international');
+        console.log(internationalName);
+        for(const li of internationalName){
+            console.log(li.innerText);
+        }
+
+
+
+    </script>
+    <script src="js/hello.js"></script>
+</body>
+</html>
